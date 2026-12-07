@@ -1,0 +1,143 @@
+/* Design note — "the note on the fridge."
+   Memento is a journal that stands in for memory, and in its demo week the patient
+   finds his way back through handwritten notes, photos and dated entries. So the site
+   is a keepsake journal: warm paper tones, figures pinned up like taped notes, sections
+   marked like journal days, and Atkinson Hyperlegible (designed for low-vision readers)
+   for body text, with Fraunces for headings. */
+
+:root {
+  --paper: #F6F0E4;    /* background */
+  --surface: #FFFDF7;  /* note cards */
+  --ink: #2A2420;      /* text, 14.6:1 on paper */
+  --accent: #A8461F;   /* terracotta pencil, 5.2:1 on paper */
+  --muted: #6A5F55;    /* captions, 5.4:1 on paper */
+  --sticky: #F3E3A6;   /* sticky-note fill (non-text) */
+  --tape: rgba(232, 217, 168, 0.85);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.65 var(--sans);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: .5rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+.wrap.wide { max-width: 64rem; }
+.narrow { max-width: 42rem; margin-left: auto; margin-right: auto; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+h1 { font-size: clamp(3rem, 10vw, 5.5rem); margin: .2em 0 .15em; }
+h2 { font-size: clamp(1.75rem, 4.5vw, 2.4rem); margin: 0 0 .6em; }
+h3 { font-size: 1.35rem; margin: 2.5rem 0 .75rem; }
+code { font-size: .9em; background: rgba(106, 95, 85, .1); padding: .05em .3em; border-radius: 3px; }
+
+/* Hero */
+.hero { padding: clamp(3.5rem, 12vw, 7rem) 0 3rem; border-bottom: 1px solid rgba(106, 95, 85, .25); }
+.lede { font-family: var(--serif); font-size: clamp(1.25rem, 3vw, 1.55rem); line-height: 1.45; margin: 0 0 1.5rem; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; color: var(--muted); }
+.links a { font-weight: 700; }
+
+/* Journal-day stamp: the section divider motif */
+.stamp {
+  display: inline-block;
+  margin: 0 0 .75rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--accent);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: .1rem;
+}
+
+main section { padding: clamp(3rem, 8vw, 5rem) 1.25rem 0; }
+main section.wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+
+/* Taped note: the figure frame motif */
+.note {
+  position: relative;
+  margin: 2rem 0 2.5rem;
+  background: var(--surface);
+  padding: clamp(.75rem, 2.5vw, 1.5rem);
+  box-shadow: 0 1px 2px rgba(42, 36, 32, .08), 0 8px 24px -12px rgba(42, 36, 32, .25);
+}
+.note::before {
+  content: "";
+  position: absolute;
+  top: -12px; left: 50%;
+  width: 96px; height: 24px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--tape);
+}
+.note figcaption { margin-top: .9rem; font-size: .95rem; color: var(--muted); }
+
+/* Demo week: seven small dated notes */
+.week {
+  list-style: none;
+  margin: 2rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 1rem;
+}
+@media (min-width: 900px) { .week { grid-template-columns: repeat(7, 1fr); gap: .75rem; } }
+.week li {
+  background: var(--surface);
+  padding: .9rem .9rem 1rem;
+  font-size: .95rem;
+  line-height: 1.45;
+  box-shadow: 0 1px 2px rgba(42, 36, 32, .08);
+  border-top: 3px solid var(--sticky);
+}
+.week li:nth-child(odd) { transform: rotate(-.6deg); }
+.week li:nth-child(even) { transform: rotate(.5deg); }
+.week time { display: block; font-family: var(--serif); font-style: italic; color: var(--accent); margin-bottom: .3rem; }
+.week p { margin: 0; }
+
+/* The answer card is a sticky note */
+.note.answer { background: var(--sticky); max-width: 42rem; margin-left: auto; margin-right: auto; transform: rotate(-.5deg); }
+.answer .label { margin: 0 0 .5rem; font-family: var(--serif); font-style: italic; }
+.answer .label { color: #8E3A18; } /* darker on yellow: 5.6:1 */
+.answer blockquote { margin: 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; }
+.answer blockquote p { margin: 0; }
+.answer figcaption { color: #5A5048; }
+
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid rgba(106, 95, 85, .25); vertical-align: top; }
+th { font-family: var(--serif); font-weight: 600; }
+
+footer { margin-top: 5rem; padding: 2.5rem 0 3rem; border-top: 1px solid rgba(106, 95, 85, .25); color: var(--muted); font-size: 1rem; }
+footer strong { color: var(--ink); }
+footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+
+/* Subtle fade on scroll */
+.js-fade main section { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.js-fade main section.in { opacity: 1; transform: none; }
+
+@media (max-width: 480px) {
+  body { font-size: 1.0625rem; }
+  .week { grid-template-columns: 1fr 1fr; }
+  .note.answer, .week li { transform: none; }
+}
+
+/* Keep the pipeline diagram legible on phones: let it scroll sideways */
+@media (max-width: 640px) {
+  .note.diagram { overflow-x: auto; }
+  .note.diagram img { min-width: 640px; }
+}

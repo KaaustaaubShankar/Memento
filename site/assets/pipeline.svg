@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
+  <title id="t">How Memento answers a question</title>
+  <desc id="d">A patient's question is logged for the doctor view, turned into keywords by KeyBERT, expanded with Wikipedia and ConceptNet, matched against journal entries with vector search in Postgres, and answered by GPT-3.5 in the second person with the most relevant date.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6A5F55"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#2A2420" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="960" height="420" fill="#F6F0E4"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2A2420">
+
+    <!-- 1 question -->
+    <g transform="translate(24 70) rotate(-1.5)">
+      <rect width="150" height="132" fill="#FFFDF7" filter="url(#shadow)"/>
+      <rect x="50" y="-9" width="50" height="18" fill="#E8D9A8" opacity="0.9"/>
+      <text x="14" y="34" font-size="13" fill="#A8461F" font-style="italic">the patient asks</text>
+      <text x="14" y="66" font-size="17">"Who is Dave?"</text>
+      <text x="14" y="104" font-size="12" fill="#6A5F55">GET /answer_question</text>
+    </g>
+
+    <!-- 2 keywords -->
+    <g transform="translate(212 70) rotate(1)">
+      <rect width="150" height="132" fill="#FFFDF7" filter="url(#shadow)"/>
+      <rect x="50" y="-9" width="50" height="18" fill="#E8D9A8" opacity="0.9"/>
+      <text x="14" y="34" font-size="13" fill="#A8461F" font-style="italic">1 · find the point</text>
+      <text x="14" y="62" font-size="15">KeyBERT picks</text>
+      <text x="14" y="82" font-size="15">key words, then</text>
+      <text x="14" y="102" font-size="15">lemmatizes them</text>
+    </g>
+
+    <!-- 3 expand -->
+    <g transform="translate(400 70) rotate(-1)">
+      <rect width="150" height="132" fill="#FFFDF7" filter="url(#shadow)"/>
+      <rect x="50" y="-9" width="50" height="18" fill="#E8D9A8" opacity="0.9"/>
+      <text x="14" y="34" font-size="13" fill="#A8461F" font-style="italic">2 · widen the net</text>
+      <text x="14" y="62" font-size="15">Wikipedia +</text>
+      <text x="14" y="82" font-size="15">ConceptNet add</text>
+      <text x="14" y="102" font-size="15">related ideas</text>
+    </g>
+
+    <!-- 4 search -->
+    <g transform="translate(588 70) rotate(1.5)">
+      <rect width="150" height="132" fill="#FFFDF7" filter="url(#shadow)"/>
+      <rect x="50" y="-9" width="50" height="18" fill="#E8D9A8" opacity="0.9"/>
+      <text x="14" y="34" font-size="13" fill="#A8461F" font-style="italic">3 · recall</text>
+      <text x="14" y="62" font-size="15">Vector search</text>
+      <text x="14" y="82" font-size="15">over journal</text>
+      <text x="14" y="102" font-size="15">entries (Postgres)</text>
+    </g>
+
+    <!-- 5 answer -->
+    <g transform="translate(776 70) rotate(-1)">
+      <rect width="160" height="132" fill="#F3E3A6" filter="url(#shadow)"/>
+      <text x="14" y="34" font-size="13" fill="#A8461F" font-style="italic">4 · remind, gently</text>
+      <text x="14" y="62" font-size="15">GPT-3.5 answers</text>
+      <text x="14" y="82" font-size="15">in 2nd person,</text>
+      <text x="14" y="102" font-size="15">with a date</text>
+    </g>
+
+    <!-- arrows -->
+    <g stroke="#6A5F55" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+      <path d="M178 136 L206 136"/>
+      <path d="M366 136 L394 136"/>
+      <path d="M554 136 L582 136"/>
+      <path d="M742 136 L770 136"/>
+      <path d="M98 206 C 98 300, 160 316, 236 318" stroke-dasharray="5 4"/>
+    </g>
+
+    <!-- doctor branch -->
+    <g transform="translate(244 284)">
+      <rect width="300" height="68" fill="none" stroke="#6A5F55" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="16" y="28" font-size="15">Every question is logged</text>
+      <text x="16" y="50" font-size="13" fill="#6A5F55">repeat questions → signal for the doctor view</text>
+    </g>
+
+    <!-- seed journal -->
+    <g transform="translate(610 284)">
+      <rect width="326" height="68" fill="none" stroke="#6A5F55" stroke-width="1.2"/>
+      <text x="16" y="28" font-size="15">Journal: text, photos, dates</text>
+      <text x="16" y="50" font-size="13" fill="#6A5F55">demo data: one week of a patient's entries</text>
+    </g>
+    <path d="M664 280 L664 212" stroke="#6A5F55" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+    <text x="24" y="36" font-size="14" fill="#6A5F55" letter-spacing="1.5">HOW MEMENTO ANSWERS A QUESTION</text>
+  </g>
+</svg>
