@@ -2,14 +2,14 @@
 
 **A memory journal for people living with Alzheimer's. Ask it a question and it answers from your own past entries, gently and in your own life's terms.**
 
-[![Explainer site](https://img.shields.io/badge/explainer-site-A8461F)](TODO-kaaustaaub-netlify-url) [![License: MIT](https://img.shields.io/badge/license-MIT-6A5F55)](LICENSE)
+[![Explainer site](https://img.shields.io/badge/explainer-site-A8461F)](https://memento-revuc.netlify.app) [![License: MIT](https://img.shields.io/badge/license-MIT-6A5F55)](LICENSE)
 
 <p align="center">
   <img src="site/assets/pipeline.svg" alt="Pipeline: a question is logged, turned into keywords with KeyBERT, expanded with Wikipedia and ConceptNet, matched against journal entries with vector search, and answered by GPT-3.5 with the most relevant date." width="100%">
 </p>
 <p align="center"><em>How Memento turns "Who is Dave?" into a warm, dated reminder drawn from the patient's own journal.</em></p>
 
-> Built in a weekend at TODO(kaaustaaub): hackathon name, February 2024. TODO(kaaustaaub): prize, if any.
+> Built in a weekend at [RevolutionUC 2024](https://revolutionuc2024.devpost.com/) (February 2024). **Winner: 3rd Place Overall, Best Social Impact Hack, Best Digital Solution to Improve the Clinical Trial Process (Medpace), and Best Use of Postgres (Tembo).**
 
 ## The problem
 
@@ -33,7 +33,7 @@ A person with Alzheimer's can wake up to a note that says "Call Dave" and not kn
 
 **Why expand the query?** Patients ask short, vague questions. A query like "burritos" should also find the entry about shopping for rice, beans and tortillas at Kroger. Expanding keywords through Wikipedia and ConceptNet before the vector search widens recall over a small personal journal.
 
-**My part:** TODO(kaaustaaub): what you personally built (e.g. backend, retrieval pipeline, Tembo setup).
+**My part:** I worked across the backend and frontend, focused on setting up `pg_vectorize` on Tembo and making semantic search over the journal work well.
 
 ## Demo data
 
@@ -83,11 +83,9 @@ docs/
 site/                 one-page explainer (deployed on Netlify)
 ```
 
-The React frontend and doctor dashboard live in separate repos: TODO(kaaustaaub): links.
-
 ## Acknowledgements
 
-Built with Grant and team: TODO(kaaustaaub): full team names. Thanks to the Next Innovation Scholars (NIS) workshop, whose futures exercise shaped the idea. The project was inspired by Grant's grandfather, Jere, and his grandmother's advocacy in Cincinnati.
+Built with Arya Garg, Raihan Rafeek and Grant Kilgard. Thanks to the Next Innovation Scholars (NIS) workshop, whose futures exercise shaped the idea. The project was inspired by Grant's grandfather, Jere, and his grandmother's advocacy in Cincinnati.
 
 ## License
 

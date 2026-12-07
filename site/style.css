@@ -53,6 +53,7 @@ code { font-size: .9em; background: rgba(106, 95, 85, .1); padding: .05em .3em; 
 .lede { font-family: var(--serif); font-size: clamp(1.25rem, 3vw, 1.55rem); line-height: 1.45; margin: 0 0 1.5rem; }
 .links { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; color: var(--muted); }
 .links a { font-weight: 700; }
+.awards { margin: 1.5rem 0 0; font-size: .95rem; color: var(--muted); max-width: 36rem; }
 
 /* Journal-day stamp: the section divider motif */
 .stamp {
