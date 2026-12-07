@@ -44,8 +44,55 @@
       <p>We asked: <em>could a journal act as a patient's long-term memory, answer them in a reassuring voice, and give their care team a record of how their memory is changing?</em></p>
     </section>
 
-    <section class="wrap wide" aria-labelledby="how">
+    <section class="wrap wide" aria-labelledby="demo">
       <p class="stamp">Day 2</p>
+      <h2 id="demo">See it in your hand</h2>
+      <div class="demo">
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="appbar"><span class="app-title">Memento</span><span class="app-date">Thu, Oct 7</span></div>
+
+            <div class="view view-home is-active">
+              <p class="view-label">Your days</p>
+              <article class="entry"><time>Oct 7</time><p>Today was a good day. I sat by the window, reflecting on the past week.</p></article>
+              <article class="entry"><time>Oct 6</time><div class="photo"></div><p>Dave surprised me with a visit. We walked through Kroger, sharing stories.</p></article>
+              <article class="entry entry-target"><time>Oct 5</time><p>I decided to make burritos again, this time adding my own twist.</p></article>
+              <article class="entry"><time>Oct 4</time><div class="photo"></div><p>Dave brought a photo album. "This is us camping."</p></article>
+            </div>
+
+            <div class="view view-chat">
+              <p class="view-label">Ask Memento</p>
+              <div class="thread"></div>
+              <div class="composer"><span class="typed"></span><span class="caret"></span><span class="send">↑</span></div>
+            </div>
+
+            <div class="view view-entry">
+              <p class="view-label"><span class="back">‹ Chat</span></p>
+              <article class="entry entry-open">
+                <time>Tuesday, Oct 5, 2021</time>
+                <p>I woke up today feeling more connected to my surroundings. The notes, the photos, <mark>Dave's visits</mark>—they're all breadcrumbs leading me back home, to myself. I decided to make burritos again, this time adding my own twist. As I cooked, I realized why <mark>Dave</mark> had encouraged me to make them.</p>
+              </article>
+            </div>
+
+            <nav class="tabbar"><span data-tab="home" class="is-on">Home</span><span data-tab="library">Library</span><span data-tab="chat">Chat</span></nav>
+            <span class="tap"></span>
+          </div>
+        </div>
+
+        <div class="demo-side">
+          <ol class="demo-steps">
+            <li data-step="0"><button type="button"><strong>Write it down</strong><span>Each day becomes an entry, with words, photos and a date. Home shows the newest first.</span></button></li>
+            <li data-step="1"><button type="button"><strong>Ask in your own words</strong><span>"Who is Dave?" Memento searches the journal for what the question means, not just its words.</span></button></li>
+            <li data-step="2"><button type="button"><strong>Answered gently, with the source</strong><span>The reply speaks to you and links to the day it came from, so a caregiver can always check.</span></button></li>
+          </ol>
+          <p class="demo-controls"><button type="button" class="replay">▶ Play the demo</button></p>
+          <p class="demo-note">A scripted walkthrough of the mobile flow, built from the project's demo journal and a real sample answer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap wide" aria-labelledby="how">
+      <p class="stamp">Day 3</p>
       <h2 id="how">How it works</h2>
       <figure class="note diagram">
         <img src="assets/pipeline.svg" width="960" height="420" alt="Pipeline: a patient's question is logged for the doctor view, turned into keywords by KeyBERT, expanded with Wikipedia and ConceptNet, matched against journal entries with vector search in Postgres, and answered by GPT-3.5 in the second person with the most relevant date.">
@@ -58,8 +105,8 @@
     </section>
 
     <section class="wrap wide" aria-labelledby="see">
-      <p class="stamp">Day 3</p>
-      <h2 id="see">What it looks like</h2>
+      <p class="stamp">Day 4</p>
+      <h2 id="see">The demo week</h2>
       <p class="narrow">The demo runs on a fictional week from one patient's journal, as his son Dave helps him reconnect through notes, photos and cooking.</p>
 
       <ol class="week" aria-label="The demo journal, one entry per day">
@@ -98,7 +145,7 @@
     </section>
 
     <section class="wrap" aria-labelledby="why">
-      <p class="stamp">Day 4</p>
+      <p class="stamp">Day 5</p>
       <h2 id="why">Why it matters</h2>
       <p>For someone losing their memory, an assistant has to be trustworthy before it is clever. Memento answers only from the patient's own record and points back to the day it is drawing on, so a caregiver can always check where a reminder came from. The same log that helps the patient also gives clinicians something they rarely get: a day-to-day trace of how memory is changing.</p>
     </section>
@@ -114,6 +161,7 @@
     </div>
   </footer>
 
+  <script src="demo.js" defer></script>
   <script>
     // Subtle fade-in on scroll; skipped for reduced-motion users.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
