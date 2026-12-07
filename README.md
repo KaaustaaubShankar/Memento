@@ -1,35 +1,94 @@
 # Memento
 
-## Inspiration
-With this hackathon, we knew that to make an impact, we would need to create something that gave back to our community, was scalable, and made an impact in the medical field. In 2023, Grant's grandfather Jere was diagnosed with Alzheimer’s disease. His grandmother has since become an advocate in the city of Cincinnati OH, participating annually in the Alzheimer’s Association Walk to End Alzheimer’s, even appearing on the televised news to spread awareness of the disease. 
+**A memory journal for people living with Alzheimer's. Ask it a question and it answers from your own past entries, gently and in your own life's terms.**
 
-After having a conversation with Grandmother about the effects Alzheimer’s has had on his grandfather Jere in the past year, we came to realize that there were many persistent and pervasive unmet needs related to making those with the disease more independent, assisting in caregiving roles, and allowing clinical teams to access qualitative data.
+[![Explainer site](https://img.shields.io/badge/explainer-site-A8461F)](TODO-kaaustaaub-netlify-url) [![License: MIT](https://img.shields.io/badge/license-MIT-6A5F55)](LICENSE)
 
-With this issue in mind, we asked ourselves:   How might we develop an app-based integration that serves to aid caregivers and those with the disease, while also contributing to Alzheimer’s clinical research?
+<p align="center">
+  <img src="site/assets/pipeline.svg" alt="Pipeline: a question is logged, turned into keywords with KeyBERT, expanded with Wikipedia and ConceptNet, matched against journal entries with vector search, and answered by GPT-3.5 with the most relevant date." width="100%">
+</p>
+<p align="center"><em>How Memento turns "Who is Dave?" into a warm, dated reminder drawn from the patient's own journal.</em></p>
+
+> Built in a weekend at TODO(kaaustaaub): hackathon name, February 2024. TODO(kaaustaaub): prize, if any.
+
+## The problem
+
+A person with Alzheimer's can wake up to a note that says "Call Dave" and not know who Dave is. Caregivers fill the gaps by repeating the same answers, and clinicians see the patient for minutes at a time, with little record of how they're doing day to day. We built Memento around one question: could a journal act as a patient's long-term memory, answer them in a reassuring voice, and give their care team a record of how their memory is changing?
+
 ## What it does
-Introducing Memento, a digital journal for those with degenerative cognitive diseases. Memento aims to act like a long-term memory, retaining knowledge of the information provided in the user’s journal entries. Memento can be fed images, audio recordings, and locations to form a coherent summary of your life, and can be easily accessed by asking Memento a question in the “chat” section of the app. 
-This supplies patients and their caretakers with a daily view on the home page (most recent on the top), and a weekly/monthly/yearly view in the library page. This would assist someone who may be confused to simply pull up the previous day’s activities, serving as an archive of their day-to-day routines and events that are special to them, and ultimately providing them with independence and more structure. 
-Finally, the qualitative and quantitative data (i.e frequency of repeatedly asked questions in the chat feature) can be relayed to the patient’s healthcare provider to track worsening symptoms & progression of illness.
-## How we built it
-We built this through a combination of React.js, Python, Flask in Python, and Postgres supported by Tembo. Our AI assistant built off of KeyBERT and GPT3.5-turbo-0125 allows us to generate personalized and human answers from the journal entries stored in Tembo. We also used Figma to prototype and design all the UX/UI elements.
-## Challenges we ran into
-This project is very complicated by nature because not only are we trying to make the user experience intuitive, but we are also trying to use the journal data stored efficiently and effectively. Initially, our plan was to use ReactNative through Expo (cloud-based platform for mobile app development) but we encountered multiple issues regarding styling and IOS optimization in general. We then pivoted to XCode for a short period of time but because of our lack of experience in SwiftUI, we found that we could not support our core functionalities. We eventually came to React.js to build a web app that is scaled for mobile with all the aforementioned functionalities. To compensate for the lack of a native mobile app, we replicated our vision as closely as possible in the time frame we had via Figma to show the UX/UI elements.
 
-One other issue we ran into while trying to host our text processor on the cloud was that the Google Cloud Run kept running out of system memory (we were limited to 8GB of system memory) and we had to then switch to a proxy server. In theory, the code should plug and play into Google Cloud Run, BUT we weren't able to do that due to memory limitations.
+- **Journal.** The patient (or a caregiver) records entries with text, photos and dates. The home page shows recent days, and a library view groups them by week, month and year.
+- **Ask.** In the chat, the patient asks a plain question ("Who is Dave?"). Memento answers in the second person ("Dave is your son…"), grounded in their own entries, and points to the most relevant date.
+- **Doctor view.** Every question is logged. How often a patient re-asks the same thing is a simple, honest signal of progression that a care team can review.
 
-## Accomplishments that we're proud of
-Successfully setting up all the core functionalities we were aiming to tackle, including being able to provide non-robotic, emotion-based responses to very distraught patients.
-We were able to seed a dataset of 7 days to show off the capabilities of both the journaling, picture storage, and the assistant querying to effectively help the user recall and connect memories.
-One major win was the successful setup of Tembo and learning how to vectorize a table by creating a job that would return us entries related to keywords.
-## What we learned
-We are horrible when it comes to implementing it natively in a web app. Jokes aside, we learned a lot about how Swift works through Xcode and also how Expo works through React Native. None of us have ever tackled the front end from a "make it look pretty/usable" perspective, so this was a huge learning journey, both through market research on how UI is designed for certain age groups and also about implementing it in a reusable manner.
+## How it's built
 
-From the Design side of things, this was the first time trying to make a very polished demo of an app as opposed to just a rough concept sketch. Even though our team comp was not suited for XCode/ReactNative development, we are very proud that we tried to. The workshop hosted by NIS (Next Innovation Scholars) allowed us to create different solutions by imagining different futures where the well-being of Alzheimer's patients had improved. 
+| Layer | What we used |
+|---|---|
+| Frontend | React web app, sized for mobile; full UX prototyped in Figma |
+| API | Python + Flask (`backend/server.py`) |
+| Storage + search | Postgres on Tembo, with `pg_vectorize` for semantic search over entries |
+| Retrieval | KeyBERT keywords → lemmatized (NLTK) → expanded with Wikipedia intros and ConceptNet relations |
+| Answering | GPT-3.5-turbo, prompted to answer in the second person and return `[date, summary]` |
 
+**Why expand the query?** Patients ask short, vague questions. A query like "burritos" should also find the entry about shopping for rice, beans and tortillas at Kroger. Expanding keywords through Wikipedia and ConceptNet before the vector search widens recall over a small personal journal.
 
-## What's next for Momento
-Using the Figma mockup we have, we would like to create an IOS version of what we have so far as well as create more views for both the caretaker and flashbacks. Within our doctor view, we would explore ways to correlate vitals to certain aspects of cognitive research. We would also like to host our AI code online instead of locally. This would allow us to handle multiple clients at a time as well as make future updates easier. One of the things we were inspired by was Apple's IOS 17 journal app which allows for journal entries with location tags and pictures. This would make journal entries much easier for the elderly and help provide us with more data for MomentoAI.
+**My part:** TODO(kaaustaaub): what you personally built (e.g. backend, retrieval pipeline, Tembo setup).
 
-Another aspect we would like to add to the app is support for other types of data. This is because there is a [https://news.harvard.edu/gazette/story/2020/02/how-scent-emotion-and-memory-are-intertwined-and-exploited/](https://news.harvard.edu) Harvard study showing that our senses are connected to our emotions and certain memories. Our app would be able to record all instances where the user had a sudden burst of memories linked to certain environmental stimuli and act as a portal to enable them to visit similar memories by replication of similar stimuli.
+## Demo data
 
-Lastly, using the journal entries/ location data/ contact proximity/ doctor notes integration, we could help the user form a healthier routine and be notified of medicine timings.
+`scripts/seed_journal.py` loads a fictional week of entries from a patient whose son, Dave, helps him reconnect with memories through notes, photos and cooking burritos together. A sample answer from the demo:
+
+> *"Dave is more than a son; he's your bridge to the past and your guide in the present. He encourages you to remember things that once brought joy, like making burritos, and he patiently helps you through moments of confusion."* (2021-10-05)
+
+## Run it
+
+You need Python 3.11, a Postgres database with the `pg_vectorize` extension, and an OpenAI API key.
+
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env    # fill in DB_HOST, DB_PASSWORD, OPENAI_API_KEY, then export them
+python server.py        # serves on http://localhost:6000
+```
+
+The database expects a `journal` table (`entrydate`, `linktoimage`, `entrytext`, `lastwrite`), a `questions` table (`question`), and a `pg_vectorize` job named `find_content` over `journal.entrytext`. Load the demo week with `python scripts/seed_journal.py`.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /answer_question?question=…` | Answer a question from the journal |
+| `GET /get` | All journal entries |
+| `POST /insert` | Add an entry (`linktoimage`, `entrytext`, `lastwrite`) |
+| `GET /questions` | Question log for the doctor view |
+
+## What's next
+
+- A native iOS app built from the Figma prototype, with location-tagged and photo entries.
+- Fuller caregiver and doctor views, including linking vitals to cognitive signals.
+- Hosting the retrieval service in the cloud so it can serve many patients at once.
+- Medication reminders and routine suggestions drawn from journal, location and doctor notes.
+
+## Repo layout
+
+```
+backend/
+  server.py           Flask API + retrieval pipeline
+  requirements.txt
+  .env.example
+scripts/
+  seed_journal.py     loads the 7-day demo journal
+docs/
+  hackathon-writeup.md   the original weekend write-up
+site/                 one-page explainer (deployed on Netlify)
+```
+
+The React frontend and doctor dashboard live in separate repos: TODO(kaaustaaub): links.
+
+## Acknowledgements
+
+Built with Grant and team: TODO(kaaustaaub): full team names. Thanks to the Next Innovation Scholars (NIS) workshop, whose futures exercise shaped the idea. The project was inspired by Grant's grandfather, Jere, and his grandmother's advocacy in Cincinnati.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
