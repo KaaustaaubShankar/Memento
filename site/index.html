@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memento: a memory journal that answers back</title>
+  <meta name="description" content="Memento is a journal for people living with Alzheimer's. Ask it a question and it answers from your own past entries, with retrieval over a personal journal and a gentle, second-person voice.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://memento-revuc.netlify.app/">
+  <meta property="og:title" content="Memento: a memory journal that answers back">
+  <meta property="og:description" content="A journal for people living with Alzheimer's that answers questions from the patient's own entries. Built in a weekend.">
+  <meta property="og:image" content="https://memento-revuc.netlify.app/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='5' width='20' height='22' fill='%23F3E3A6'/><rect x='11' y='2' width='10' height='6' fill='%23A8461F' opacity='.7'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="stamp">RevolutionUC 2024 · 3rd Place Overall + 3 track prizes</p>
+      <h1>Memento</h1>
+      <p class="lede">A memory journal for people living with Alzheimer's. Ask it a question and it answers from your own past entries, gently and in the second person.</p>
+      <nav class="links" aria-label="Project links">
+        <a href="https://revolutionuc2024.devpost.com/">Devpost</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/KaaustaaubShankar/Memento">Code</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://kaaustaaub.com">Back to kaaustaaub.com</a>
+      </nav>
+      <p class="awards">Winner at RevolutionUC 2024: 3rd Place Overall · Best Social Impact Hack · Best Digital Solution to Improve the Clinical Trial Process (Medpace) · Best Use of Postgres (Tembo)</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap" aria-labelledby="q">
+      <p class="stamp">Day 1</p>
+      <h2 id="q">The question</h2>
+      <p>A person with Alzheimer's can wake up to a note that says "Call Dave" and not know who Dave is. Caregivers fill the gaps by repeating the same answers, and clinicians see the patient for minutes at a time with little record of the days in between.</p>
+      <p>We asked: <em>could a journal act as a patient's long-term memory, answer them in a reassuring voice, and give their care team a record of how their memory is changing?</em></p>
+    </section>
+
+    <section class="wrap wide" aria-labelledby="demo">
+      <p class="stamp">Day 2</p>
+      <h2 id="demo">See it in your hand</h2>
+      <div class="demo">
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="appbar"><span class="app-title">Memento</span><span class="app-date">Thu, Oct 7</span></div>
+
+            <div class="view view-home is-active">
+              <p class="view-label">Your days</p>
+              <article class="entry"><time>Oct 7</time><p>Today was a good day. I sat by the window, reflecting on the past week.</p></article>
+              <article class="entry"><time>Oct 6</time><div class="photo"></div><p>Dave surprised me with a visit. We walked through Kroger, sharing stories.</p></article>
+              <article class="entry entry-target"><time>Oct 5</time><p>I decided to make burritos again, this time adding my own twist.</p></article>
+              <article class="entry"><time>Oct 4</time><div class="photo"></div><p>Dave brought a photo album. "This is us camping."</p></article>
+            </div>
+
+            <div class="view view-chat">
+              <p class="view-label">Ask Memento</p>
+              <div class="thread"></div>
+              <div class="composer"><span class="typed"></span><span class="caret"></span><span class="send">↑</span></div>
+            </div>
+
+            <div class="view view-entry">
+              <p class="view-label"><span class="back">‹ Chat</span></p>
+              <article class="entry entry-open">
+                <time>Tuesday, Oct 5, 2021</time>
+                <p>I woke up today feeling more connected to my surroundings. The notes, the photos, <mark>Dave's visits</mark>—they're all breadcrumbs leading me back home, to myself. I decided to make burritos again, this time adding my own twist. As I cooked, I realized why <mark>Dave</mark> had encouraged me to make them.</p>
+              </article>
+            </div>
+
+            <nav class="tabbar"><span data-tab="home" class="is-on">Home</span><span data-tab="library">Library</span><span data-tab="chat">Chat</span></nav>
+            <span class="tap"></span>
+          </div>
+        </div>
+
+        <div class="demo-side">
+          <ol class="demo-steps">
+            <li data-step="0"><button type="button"><strong>Write it down</strong><span>Each day becomes an entry, with words, photos and a date. Home shows the newest first.</span></button></li>
+            <li data-step="1"><button type="button"><strong>Ask in your own words</strong><span>"Who is Dave?" Memento searches the journal for what the question means, not just its words.</span></button></li>
+            <li data-step="2"><button type="button"><strong>Answered gently, with the source</strong><span>The reply speaks to you and links to the day it came from, so a caregiver can always check.</span></button></li>
+          </ol>
+          <p class="demo-controls"><button type="button" class="replay">▶ Play the demo</button></p>
+          <p class="demo-note">A scripted walkthrough of the mobile flow, built from the project's demo journal and a real sample answer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap wide" aria-labelledby="how">
+      <p class="stamp">Day 3</p>
+      <h2 id="how">How it works</h2>
+      <figure class="note diagram">
+        <img src="assets/pipeline.svg" width="960" height="420" alt="Pipeline: a patient's question is logged for the doctor view, turned into keywords by KeyBERT, expanded with Wikipedia and ConceptNet, matched against journal entries with vector search in Postgres, and answered by GPT-3.5 in the second person with the most relevant date.">
+        <figcaption>From question to reminder. Each step widens recall over a small, personal journal before the model writes a short answer.</figcaption>
+      </figure>
+      <div class="narrow">
+        <p>Patients ask short, vague questions, so a plain search would miss most of what they mean. Memento pulls out the key words with KeyBERT, then broadens them using Wikipedia summaries and ConceptNet relations. "Burritos" should also surface the day spent buying rice, beans and tortillas.</p>
+        <p>Each expanded concept runs a vector search over the journal in Postgres (Tembo + <code>pg_vectorize</code>). GPT-3.5 reads the matching entries and replies in the second person, citing the date that matters most. Every question is also logged, because how often someone re-asks the same thing is a simple signal a doctor can track.</p>
+      </div>
+    </section>
+
+    <section class="wrap wide" aria-labelledby="see">
+      <p class="stamp">Day 4</p>
+      <h2 id="see">The demo week</h2>
+      <p class="narrow">The demo runs on a fictional week from one patient's journal, as his son Dave helps him reconnect through notes, photos and cooking.</p>
+
+      <ol class="week" aria-label="The demo journal, one entry per day">
+        <li><time datetime="2021-10-01">Oct 1</time><p>Finds a note: "Call Dave." Dave visits with Chipotle and suggests making burritos.</p></li>
+        <li><time datetime="2021-10-02">Oct 2</time><p>At Kroger with a list he doesn't remember writing. Makes two burritos.</p></li>
+        <li><time datetime="2021-10-03">Oct 3</time><p>A fridge note: "Send Dave a picture." Dave replies, "Proud of you, Dad."</p></li>
+        <li><time datetime="2021-10-04">Oct 4</time><p>Dave brings a photo album: campfire burritos on old camping trips.</p></li>
+        <li><time datetime="2021-10-05">Oct 5</time><p>Makes burritos again, this time with his own twist.</p></li>
+        <li><time datetime="2021-10-06">Oct 6</time><p>A slow walk through Kroger. Learns he was once the chili cook-off champion.</p></li>
+        <li><time datetime="2021-10-07">Oct 7</time><p>Reflects on the week: the feelings stay, even when the details don't.</p></li>
+      </ol>
+
+      <figure class="note answer">
+        <p class="label">Memento answers</p>
+        <blockquote>
+          <p>"Dave is more than a son; he's your bridge to the past and your guide in the present. He encourages you to remember things that once brought joy, like making burritos, and he patiently helps you through moments of confusion."</p>
+        </blockquote>
+        <figcaption>A sample answer from the demo, anchored to <time datetime="2021-10-05">October 5, 2021</time>.</figcaption>
+      </figure>
+
+      <div class="narrow">
+        <h3>What we built in a weekend</h3>
+        <table>
+          <caption class="sr-only">Components of the Memento build</caption>
+          <thead><tr><th scope="col">Piece</th><th scope="col">Built with</th></tr></thead>
+          <tbody>
+            <tr><td>Patient journal + chat</td><td>React web app, sized for mobile</td></tr>
+            <tr><td>Full mobile UX</td><td>Figma prototype</td></tr>
+            <tr><td>API</td><td>Python, Flask</td></tr>
+            <tr><td>Memory store + search</td><td>Postgres on Tembo, <code>pg_vectorize</code></td></tr>
+            <tr><td>Query expansion</td><td>KeyBERT, NLTK, Wikipedia, ConceptNet</td></tr>
+            <tr><td>Answers</td><td>GPT-3.5-turbo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="why">
+      <p class="stamp">Day 5</p>
+      <h2 id="why">Why it matters</h2>
+      <p>For someone losing their memory, an assistant has to be trustworthy before it is clever. Memento answers only from the patient's own record and points back to the day it is drawing on, so a caregiver can always check where a reminder came from. The same log that helps the patient also gives clinicians something they rarely get: a day-to-day trace of how memory is changing.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Kaaustaaub Shankar</strong>. Built with Arya Garg, Raihan Rafeek and Grant Kilgard at <a href="https://revolutionuc2024.devpost.com/">RevolutionUC 2024</a>.</p>
+      <nav aria-label="Elsewhere">
+        <a href="https://kaaustaaub.com">kaaustaaub.com</a>
+        <a href="https://github.com/KaaustaaubShankar">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="demo.js" defer></script>
+  <script>
+    // Subtle fade-in on scroll; skipped for reduced-motion users.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-fade');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+    }
+  </script>
+</body>
+</html>
